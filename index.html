@@ -1,0 +1,739 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zarsadias Personal Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7f9;
+            color: #263442;
+            line-height: 1.7;
+        }
+
+        /* NAVIGATION */
+        header {
+            background: #17324d;
+            padding: 18px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 13px;
+            font-size: 14px;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background: #b8955b;
+            color: white;
+        }
+
+        /* GENERAL SECTION */
+        section {
+            padding: 75px 10%;
+            scroll-margin-top: 110px;
+        }
+
+        h2 {
+            color: #17324d;
+            font-size: 30px;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #b8955b;
+            display: inline-block;
+            padding-bottom: 7px;
+        }
+
+        .subtitle {
+            color: #667585;
+            margin-bottom: 30px;
+        }
+
+        /* HOME */
+        #home {
+            background: #e9eff4;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            min-height: 550px;
+            gap: 30px;
+        }
+
+        .home-text {
+            max-width: 550px;
+        }
+
+        .home-text h1 {
+            font-size: 45px;
+            color: #17324d;
+            margin-bottom: 15px;
+        }
+
+        .home-text h1 span {
+            color: #315b7d;
+        }
+
+        .home-text p {
+            margin-bottom: 20px;
+        }
+
+        .profile {
+            width: 260px;
+            height: 320px;
+            background: #d5e0e8;
+            border: 7px solid white;
+            box-shadow: 0 5px 20px #0002;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #17324d;
+        }
+
+        .profile img {
+            width: 150%;
+            height: 150%;
+            object-fit: cover;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #17324d;
+            color: white;
+            padding: 11px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 12px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #b8955b;
+        }
+
+        /* ABOUT */
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .info-box {
+            background: white;
+            padding: 25px;
+            border-left: 4px solid #b8955b;
+            box-shadow: 0 3px 12px #0001;
+            border-radius: 5px;
+        }
+
+        /* CARDS */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 5px;
+            border: 1px solid #dce3e9;
+            box-shadow: 0 3px 12px #0001;
+        }
+
+        .card h3 {
+            color: #17324d;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #667585;
+        }
+
+        .card-icon {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .light {
+            background: #edf2f6;
+        }
+
+        /* MEMORIES */
+        .memory {
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .memory img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .memory-content {
+            padding: 20px;
+        }
+
+        /* SKILLS */
+        .skill {
+            margin: 20px 0;
+        }
+
+        .skill p {
+            font-weight: bold;
+            color: #17324d;
+        }
+
+        .progress {
+            height: 12px;
+            background: #dce3e9;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress span {
+            display: block;
+            height: 100%;
+            background: #315b7d;
+        }
+
+        /* GALLERY */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .gallery-item {
+            text-align: center;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 3px 10px #0002;
+        }
+
+        .gallery p {
+            margin-top: 8px;
+            color: #667585;
+        }
+
+        /* CONTACT */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .contact-box {
+            background: white;
+            padding: 25px;
+            border-radius: 5px;
+            box-shadow: 0 3px 12px #0001;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            border: 1px solid #ccd5dc;
+            border-radius: 4px;
+            font-family: Arial;
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            background: #17324d;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background: #b8955b;
+        }
+
+        footer {
+            background: #17324d;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 800px) {
+            .card-container,
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .home-text h1 {
+                font-size: 35px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            section {
+                padding: 55px 6%;
+            }
+
+            .card-container,
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                gap: 3px;
+            }
+
+            nav a {
+                font-size: 12px;
+                padding: 7px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+    <div class="logo">Zarsadias Personal Portfolio</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About Me</a>
+        <a href="#hobbies">Hobbies</a>
+        <a href="#memories">Memories</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#skills">Skills</a>
+        <a href="#dreams">Dreams</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section id="home">
+    <div class="home-text">
+        <h1>Hello! I'm <span>Zarsadias, Edzil E.</span></span></h1>
+        
+        <c>
+            <h3>A brief history about me</h3>
+        </c>
+
+        <p>
+            You can call me Edzil, a 1st year college. I'm 
+            all into improving myself that I'm capable of something
+            instead of proving something. When I'm not studying, you'll
+            probably find me exploring interactive gaming platforms or solving puzzles– 
+            a simple activities that show how I like to unwind and challenge myself. I’m always
+            looking for ways to grow and learn. And if you want to know more;
+            you can check out the 'To Know Me More' section. For more details about me check 'Contact' 
+            so you can interact with me personaly or digitally
+        </p>
+
+        <a href="#about" class="btn">To Know Me More</a>
+    </div>
+
+    <div class="profile">
+        <img src="images/ProfilePortfolio.jpeg" alt="My Profile Picture">
+    </div>
+</section>
+
+<!-- EVERYTHING ABOUT ME -->
+<section id="about">
+    <h1>Everything About Me</h1>
+    <p class="subtitle">Get to know more about my background and personality.</p>
+
+    <div class="about-container">
+        <div class="info-box">
+            <h3>Who Am I?</h3>
+            <p>
+                Hey everyone! I'm Zarsadias, Edzil Escarpe, a First Year Bachelor of Science in Information 
+                Technology Student at Dalubhasaan ng Lungsod ng Lucena. I'm currently 19, and I'm turning 20 on November 21,
+                2027! I'm super passionate about being a BSIT student and always pushing myself to achieve
+                my goals excellence and dive deep into all sorts of intellectual explorations. When I
+                need a break from all the studying, I love getting into interactive online gaming platforms such as 
+                roblox and mobile legends or puzzles like sudoku, krypto, nonogram, etc.– it's
+                a fun way to challenge myself and relax. I’m all about continuous learning and
+                embracing new concepts, so I’m always on the lookout for opportunities for self-
+                improvement and fun challenges. If you want to know about my hobbies and interests,
+                memories, achievements, skills and talents, dreams and future goals, and photo gallery, 
+                check out the sections below. And if you want to get in touch with me personally or 
+                digitally, head over to the 'Contact' section!
+            </p>
+        </div>
+
+        <div class="info-box">
+            <h3>Personal Information</h3>
+            <p>  </p>
+            <p><b>Full Name:</b></p>
+                <p>Edzil Escarpe Zarsadias</p>
+            <p><b>Age:</b></p>                                    
+                <p>19</p>
+            <p><b>Hometown:</b></p>
+                <p>Lucena, Quezon</p>
+            <p><b>Education:</b></p>
+                <p>Dalubhasaan ng Lungsod ng Lucena</p>
+            <p><b>Personality:</b></p>
+                <p>Friendly, Talkative, Sensitive, Stubborn, and Supportive</p>
+            <p><b>Values:</b></p>
+                <p>Respect, Honesty, and Perseverance</p>
+        </div>
+    </div>
+</section>
+
+<!-- HOBBIES -->
+<section id="hobbies" class="light">
+    <h1>My Hobbies and Interests</h1>
+    <p class="subtitle">Things I enjoy doing when I have free time.</p>
+
+    <div class="card-container">
+        <div class="card">
+            <div class="card-icon">🎵</div>
+            <h2>Listening to Music</h2>
+            <p>I enjoy listening to different kinds of music especially country songs during my free time.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🎬</div>
+            <h2>Watching Movies</h2>
+            <p>I enjoy watching movies and series that is associated with horror genres that entertain and inspire me.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">💻</div>
+            <h2>Technology</h2>
+            <p>I am interested in exploring computers, technology, and learning digital skills.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📖</div>
+            <h2>Learning</h2>
+            <p>I enjoy discovering new information and gaining useful knowledge that can benefit me in the future.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📷</div>
+            <h2>Photography</h2>
+            <p>I like capturing moments and keeping memories through pictures.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">👨‍👩‍👧</div>
+            <h2>Family and Friends</h2>
+            <p>I value spending quality time with the people who matter to me specially with my family and close friends.</p>
+        </div>
+    </div>
+</section>
+
+<!-- MEMORIES -->
+<section id="memories">
+    <h1>My Unforgettable Memories</h1>
+    <p class="subtitle">Experiences that become an important part of my life or a lesson in my life.</p>
+
+    <div class="card-container">
+        <div class="card memory">
+            <img src="memory1.jpg" alt="Family Memory">
+            <div class="memory-content">
+                <h3>Family Gatherings</h3>
+                <p>Spending time with my family is meaningful because it creates memories and strengthens our bond.</p>
+            </div>
+        </div>
+
+        <div class="card memory">
+            <img src="memory2.jpg" alt="School Memory">
+            <div class="memory-content">
+                <h3>School Experiences</h3>
+                <p>My school experiences taught me the importance of teamwork, friendship, and perseverance.</p>
+            </div>
+        </div>
+
+        <div class="card memory">
+            <img src="memory3.jpg" alt="Friends Memory">
+            <div class="memory-content">
+                <h3>Special Moments with Friends</h3>
+                <p>These moments remind me of the importance of friendship and enjoying life's simple experiences.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements" class="light">
+    <h1>My Achievements</h1>
+    <p class="subtitle">My milestones and achievements</p>
+
+    <div class="card-container">
+        <div class="card">
+            <div class="card-icon">🏫</div>
+            <h2>School Achievements</h2>
+            <p>Medals and Trophies that I'm a part of it that has brought me recognition and pride for being a part of it.</p>
+            <p> - Grade 11 as a STEM students at GNHS, we achieve the 1st place in theater </p>
+                <p> - Grade 12 as a STEM students at GNHS, we achieve the champion place in theater(One Act Play)</p>    
+                    <p> - 1st year as a BSIT students at DLL, we achieve the champion place in theatrical skit</p>    
+        </div>
+
+        <div class="card">
+            <div class="card-icon">⭐</div>
+            <h2>Personal Accomplishments</h2>
+            <c>Medals that I have received for my personal achievements and efforts.</c>
+            <p> -Grade 10 at GNHS, 2nd Place in Sudoku Solving Puzzle</p>
+                <p> -Grade 10 at GNHS, 3rd Place in Spelling Bee </p>
+                    <p> -Grade 11 at GNHS, 2nd Place in Sudoku Solving Puzzle </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🏅</div>
+            <h2>Academic Medals</h2>
+            <c>Medals and awards that I have received for my academic excellence performance.</c>
+            <p> -Grade 9 at GNHS With Honor from 1st to 4th quarter</p>
+                <p> -Grade 10 at GNHS With Honor from 1st to 4th quarter</p>
+                    <p> -Grade 11 at GNHS Achiever from 1st to 2nd quarter and With Honor from 3rd to 4th quarter</p>
+                        <p> -Grade 12 at GNHS With Honor from 1st to 4th quarter</p>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <h1>My Skills and Talents</h1>
+    <p class="subtitle">Abilities that I continue to develop and improve.</p>
+
+    <div class="about-container">
+        <div class="info-box">
+            <h3>Technical Skills</h3>
+
+            <div class="skill">
+                <p>Microsoft Office</p>
+                <div class="progress">
+                    <span style="width:75%"></span>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>Computer Literacy</p>
+                <div class="progress">
+                    <span style="width:80%"></span>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>Research Skills</p>
+                <div class="progress">
+                    <span style="width:70%"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>Personal Skills</h3>
+            <p>✔ Communication</p>
+            <p>✔ Teamwork and Cooperation</p>
+            <p>✔ Time Management</p>
+            <p>✔ Critical Thinking</p>
+            <p>✔ Problem-Solving</p>
+            <p>✔ Adaptability</p>
+        </div>
+    </div>
+</section>
+
+<!-- DREAMS -->
+<section id="dreams" class="light">
+    <h1>My Dreams and Future Goals</h1>
+    <p class="subtitle">My plans and aspirations for the future.</p>
+
+    <div class="about-container">
+        <div class="card">
+            <h3>Short-Term Goals</h3>
+            <p>To complete my studies, improve my academic performance, and develop valuable skills.</p>
+
+            <br>
+
+            <h3>Long-Term Goals</h3>
+            <p>To establish a successful career, become financially responsible, and support my family.</p>
+        </div>
+
+        <div class="card">
+            <h3>My Dream Career</h3>
+            <p>[Write your dream profession and why you want to pursue it.]</p>
+
+            <br>
+
+            <h3>How I Will Achieve My Dreams</h3>
+            <p>
+                I will continue my education, develop my skills,
+                gain experience, remain determined, and take
+                opportunities that will help me achieve my goals.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+    <h1>Photo Gallery</h1>
+    <p class="subtitle">A collection of my personal photographs and memorable experiences.</p>
+
+    <div class="gallery">
+
+        <div class="gallery-item">
+            <img src="photo1.jpg" alt="Family Photo">
+            <p>Family</p>
+        </div>
+
+        <div class="gallery-item">
+            <img src="photo2.jpg" alt="Friends Photo">
+            <p>Friends</p>
+        </div>
+
+        <div class="gallery-item">
+            <img src="photo3.jpg" alt="School Photo">
+            <p>School Activities</p>
+        </div>
+
+        <div class="gallery-item">
+            <img src="photo4.jpg" alt="Travel Photo">
+            <p>Travel</p>
+        </div>
+
+        <div class="gallery-item">
+            <img src="photo5.jpg" alt="Hobby Photo">
+            <p>Hobbies</p>
+        </div>
+
+        <div class="gallery-item">
+            <img src="photo6.jpg" alt="Special Occasion">
+            <p>Special Occasions</p>
+        </div>
+
+        <div class="gallery-item">
+            <img src="photo7.jpg" alt="Achievement Photo">
+            <p>Achievements</p>
+        </div>
+
+        <div class="gallery-item">
+            <img src="photo8.jpg" alt="Memorable Moment">
+            <p>Memorable Moments</p>
+        </div>
+
+        <div class="gallery-item">
+            <img src="photo9.jpg" alt="Personal Photo">
+            <p>My Favorite Photos</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="light">
+    <h1>Contact / Connect With Me</h1>
+    <p class="subtitle">Thank you for visiting my personal website!</p>
+
+    <div class="contact-container">
+
+        <div class="contact-box">
+            <h2>Contact Information</h2>
+            <p><b>Email:</b> edzilzarsadias01@gmail.com</p>
+            <p><b>Facebook:</b> https://www.facebook.com/share/1A8z86PAzD/</p>
+            <p><b>Instagram:</b> https://www.instagram.com/aintknowzil?gwpx=MXRkMnBrYzB6OGxreA==</p>
+            <p><b>Location:</b> Lucena City, Quezon Province, Philippines</p>
+        </div>
+
+        <div class="contact-box">
+            <h3>Send Me a Message or Your Feedback</h3>
+
+            <form id="Contact/Feedback Form">
+                <input type="text" id="name" placeholder="Your Name" required>
+
+                <input type="email" id="email" placeholder="Your Email" required>
+
+                <textarea id="message" placeholder="Your Message" required></textarea>
+
+                <button type="submit">Prepare Email</button>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 My Personal Portfolio | All Rights Reserved</p>
+</footer>
+
+<script>
+    // CONTACT FORM
+    // Replace with your actual email address.
+    const myEmail = "edzilzarsadias01@gmail.com";
+
+    document.getElementById("Contact/Feedback Form").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+        let message = document.getElementById("message").value;
+
+        let subject = encodeURIComponent("Message from my Portfolio");
+        let body = encodeURIComponent(
+            "Name: " + name +
+            "\nEmail: " + email +
+            "\nMessage: " + message
+        );
+
+        window.location.href =
+            "mailto:" + myEmail +
+            "?subject=" + subject +
+            "&body=" + body;
+    });
+</script>
+
+</body>
+</html>
